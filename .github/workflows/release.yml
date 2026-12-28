@@ -29,7 +29,7 @@ jobs:
       id-token: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.4.0
         with:
           # semantic-release pushes the tag with GITHUB_TOKEN from its env
           persist-credentials: false
@@ -73,7 +73,7 @@ jobs:
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> $GITHUB_ENV
 
       - name: Cache go modules
-        uses: actions/cache@v4
+        uses: actions/cache@v4.3.0
         with:
           path: ~/go/pkg/mod
           key: ${{ runner.os }}-go-${{ env.go_version }}-${{ hashFiles('**/go.sum') }}
@@ -81,7 +81,7 @@ jobs:
 
       - name: Cache node_modules
         id: node_modules-cache
-        uses: actions/cache@v4
+        uses: actions/cache@v4.3.0
         with:
           path: ./expo/node_modules
           key: ${{ runner.OS }}-node-${{ env.node_version }}-${{ hashFiles('expo/package-lock.json') }}
@@ -96,7 +96,7 @@ jobs:
         run: npm install
 
       - name: Semantic Release
-        uses: cycjimmy/semantic-release-action@v6
+        uses: cycjimmy/semantic-release-action@v6.0.0
         with:
           working_directory: ./expo
         env:
