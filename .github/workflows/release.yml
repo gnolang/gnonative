@@ -10,6 +10,10 @@ on:
         description: "Run the build with tmate debugging enabled (https://github.com/marketplace/actions/debugging-with-tmate)"
         required: false
         default: false
+
+permissions:
+  contents: read
+
 jobs:
   test:
     uses: ./.github/workflows/test.yml
@@ -26,6 +30,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # semantic-release pushes the tag with GITHUB_TOKEN from its env
+          persist-credentials: false
 
       - name: Setup tmate session
         uses: mxschmitt/action-tmate@v3

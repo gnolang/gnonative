@@ -4,20 +4,31 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 # from https://docs.buf.build/ci-cd/github-actions#buf-push
 jobs:
   buf-release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: bufbuild/buf-setup-action@v1
+        with:
+          persist-credentials: false
+      # buf-setup-action and buf-push-action are archived, buf-action replaces both.
+      # setup_only installs buf and runs nothing else, the push below is the
+      # command buf-push-action ran, with the buf release it installed.
+      - uses: bufbuild/buf-action@v1
+        with:
+          version: 1.50.0
+          setup_only: true
       # @TODO(gfanton): enable this ?
       # - uses: bufbuild/buf-lint-action@v1
       # - uses: bufbuild/buf-breaking-action@v1
       #   with:
       #     # The 'main' branch of the GitHub repository that defines the module.
       #     against: "https://github.com/${GITHUB_REPOSITORY}.git#branch=main,ref=HEAD~1"
-      - uses: bufbuild/buf-push-action@v1
-        with:
-          input: "api"
-          buf_token: ${{ secrets.BUF_TOKEN }}
+      - name: Push the api module to the BSR
+        env:
+          BUF_TOKEN: ${{ secrets.BUF_TOKEN }}
+        run: buf push api --tag "$GITHUB_SHA"
