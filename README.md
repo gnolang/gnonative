@@ -134,3 +134,15 @@ When React Native moves to another NDK, update the version here, in
 `ANDROID_NDK_HOME` above and in `.github/workflows/release.yml`. The 16 KB page
 alignment Android 15+ requires doesn't depend on the NDK version: the Makefile
 passes `-Wl,-z,max-page-size=16384` to the linker.
+
+## Updating the CI workflows
+
+The actions used by the workflows are locked in `.github/workflows/actions.lock`, GitHub's
+workflow dependency lockfile. After changing a `uses:` line,
+[regenerate it](https://docs.github.com/en/actions/how-tos/secure-your-work/lock-workflow-dependencies)
+at the repository root with the `actions-lock` GitHub CLI extension and commit it with the change:
+
+```sh
+gh extension install github/gh-actions-lock
+gh actions-lock
+```
